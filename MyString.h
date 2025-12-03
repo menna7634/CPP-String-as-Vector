@@ -10,15 +10,18 @@ private:
     int size;
 
     int strLength(const char* str) const {
-        if (!str) return 0;
+        if (!str)
+         return 0;
         int count = 0;
-        while (str[count] != '\0') count++;
+        while (str[count] != '\0') {
+        count++;
+        }
         return count;
     }
 
     bool validIndex(int index) const {
         if (index < 0 || index >= size) {
-            std::cout << "Error: index " << index << " out of range.\n";
+            cout << "Error: index " << index << " out of range.\n";
             return false;
         }
         return true;

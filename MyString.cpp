@@ -8,7 +8,7 @@ MyString::MyString() {
 
 MyString::MyString(const char* str) {
     if (!str) {
-        std::cout << "Error: null string passed to constructor.\n";
+        cout << "Error: null string passed to constructor.\n";
         size = 0;
         data = new char[1];
         data[0] = '\0';
@@ -39,7 +39,8 @@ MyString::~MyString() {
 }
 
 MyString& MyString::operator=(const MyString& other) {
-    if (this == &other) return *this;
+    if (this == &other) 
+    return *this;
 
     delete[] data;
     size = other.size;
@@ -217,14 +218,15 @@ int MyString::find(const MyString& sub) const {
 
 MyString MyString::substr(int start, int len) const {
     if (start < 0 || start >= size) {
-        std::cout << "Error: substring start index out of range.\n";
+        cout << "Error: substring start index out of range.\n";
         return MyString("");
     }
     if (len <= 0) {
-        std::cout << "Error: substring length must be positive.\n";
+        cout << "Error: substring length must be positive.\n";
         return MyString("");
     }
-    if (start + len > size) len = size - start;
+    if (start + len > size) 
+    len = size - start;
 
     MyString result;
     delete[] result.data;
